@@ -1,0 +1,220 @@
+     A* CALDSP - display file for CALENDAR /400 full screen UI
+     A* All function keys are file level and work on every screen
+     A                                      DSPSIZ(24 80)
+     A                                      INDARA
+     A                                      CA03(03 'Exit')
+     A                                      CA04(04 'Find')
+     A                                      CA05(05 'Refresh')
+     A                                      CA06(06 'Add')
+     A                                      CA07(07 'Prev')
+     A                                      CA08(08 'Next')
+     A                                      CA09(09 'Week')
+     A                                      CA10(10 'Today')
+     A                                      CA11(11 'Year')
+     A                                      CA12(12 'Back')
+     A* ---- MAIN: month view ----
+     A          R MAIN
+     A                                      INVITE
+     A  55                                  PUTOVR
+     A                                      RTNCSRLOC(&CSRREC &CSRFLD &CSRPOS)
+     A            CSRREC        10A  H
+     A            CSRFLD        10A  H
+     A            CSRPOS         4S 0H
+     A            HDR1          78A     1  2DSPATR(HI)
+     A            MTITLE        40A     3 21DSPATR(HI)
+     A            CAT1          14A     5  4OVRDTA
+     A            DAYHDR        42A     5 20COLOR(BLU)
+     A            CAT2          14A     6  4OVRDTA
+     A            GRID1         42A     6 20
+     A            CAT3          14A     7  4OVRDTA
+     A            GRID2         42A     7 20
+     A            CAT4          14A     8  4OVRDTA
+     A            GRID3         42A     8 20
+     A            CAT5          14A     9  4OVRDTA
+     A            GRID4         42A     9 20
+     A            CAT6          14A    10  4OVRDTA
+     A            GRID5         42A    10 20
+     A            GRID6         42A    11 20
+     A            EVH           40A    13  3COLOR(BLU)
+     A            EVT1          74A    14  3
+     A            EVT2          74A    15  3
+     A            EVT3          74A    16  3
+     A            EVT4          74A    17  3
+     A            EVT5          74A    18  3
+     A            MSGL          74A    20  3DSPATR(HI)
+     A                                 21  3'Date . . .'
+     A            SELDT         12A  B 21 15CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                      DSPATR(PC)
+     A            FKEY1         78A    23  2COLOR(BLU)
+     A* ---- DAYVW: one day, numbered events, opt column ----
+     A          R DAYVW
+     A            DHDR          78A     1  2DSPATR(HI)
+     A            DTITLE        60A     3  3DSPATR(HI)
+     A            DINFO         60A     4  3
+     A            COLHDR        40A     6  3COLOR(BLU)
+     A            OPT1           2A  I  7  4CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                      DSPATR(PC)
+     A            DL1           64A     7  9
+     A            OPT2           2A  I  8  4CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DL2           64A     8  9
+     A            OPT3           2A  I  9  4CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DL3           64A     9  9
+     A            OPT4           2A  I 10  4CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DL4           64A    10  9
+     A            OPT5           2A  I 11  4CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DL5           64A    11  9
+     A            OPT6           2A  I 12  4CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DL6           64A    12  9
+     A            OPT7           2A  I 13  4CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DL7           64A    13  9
+     A            OPT8           2A  I 14  4CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DL8           64A    14  9
+     A            OPT9           2A  I 15  4CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DL9           64A    15  9
+     A            OPT10          2A  I 16  4CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DL10          64A    16  9
+     A            DMSG          74A    18  3DSPATR(HI)
+     A            DFKEY         78A    23  2COLOR(BLU)
+     A* ---- ADDEV: add an event, with recurrence ----
+     A          R ADDEV
+     A            AHDR          78A     1  2DSPATR(HI)
+     A                                  4  5'Date . . . . . . .'
+     A            ADATE         12A  B  4 25CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                      DSPATR(PC)
+     A                                  6  5'Time (HHMM). . . .'
+     A            ATIME          5A  B  6 25CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                  8  5'Repeat . . . . . .'
+     A            AFREQ          1A  B  8 25CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                  8 30'O=Once  D=Daily  K=Workdays'
+     A                                      COLOR(BLU)
+     A                                  9 30'W=Weekly M=Monthly Y=Yearly'
+     A                                      COLOR(BLU)
+     A                                 11  5'Repeat until . . .'
+     A            AUNTIL        12A  B 11 25CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                 11 40'(blank = no end)'
+     A                                      COLOR(BLU)
+     A                                 13  5'Office wide (Y/N).'
+     A            ASHARE         1A  B 13 25CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                 15  5'Description. . . .'
+     A            ADESC         60A  B 16  5CHECK(LC)
+     A                                      DSPATR(UL)
+     A            AMSG          74A    20  3DSPATR(HI)
+     A            AFKEY         78A    23  2COLOR(BLU)
+     A* ---- WEEKVW: seven days at a glance ----
+     A          R WEEKVW
+     A            WHID           1A  H
+     A            WHDR          78A     1  2DSPATR(HI)
+     A            WTITLE        60A     2  3DSPATR(HI)
+     A            WL1           74A     4  3
+     A            WL2           74A     5  3
+     A            WL3           74A     6  3
+     A            WL4           74A     7  3
+     A            WL5           74A     8  3
+     A            WL6           74A     9  3
+     A            WL7           74A    10  3
+     A            WL8           74A    11  3
+     A            WL9           74A    12  3
+     A            WL10          74A    13  3
+     A            WL11          74A    14  3
+     A            WL12          74A    15  3
+     A            WL13          74A    16  3
+     A            WL14          74A    17  3
+     A            WFKEY         78A    23  2COLOR(BLU)
+     A* ---- SRCH: find events by text ----
+     A          R SRCH
+     A            SHDR          78A     1  2DSPATR(HI)
+     A                                  3  3'Find . . .'
+     A            SNEEDLE       30A  B  3 14CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                      DSPATR(PC)
+     A            SCOLH         60A     5  3COLOR(BLU)
+     A            SL1           74A     6  3
+     A            SL2           74A     7  3
+     A            SL3           74A     8  3
+     A            SL4           74A     9  3
+     A            SL5           74A    10  3
+     A            SL6           74A    11  3
+     A            SL7           74A    12  3
+     A            SL8           74A    13  3
+     A            SL9           74A    14  3
+     A            SL10          74A    15  3
+     A            SL11          74A    16  3
+     A            SL12          74A    17  3
+     A            SMSG          74A    19  3DSPATR(HI)
+     A            SFKEY         78A    23  2COLOR(BLU)
+     A* ---- YEARVW: six months at a time ----
+     A          R YEARVW
+     A            YHID           1A  H
+     A            YHDR          78A     1  2DSPATR(HI)
+     A            YTITLE        40A     2 20DSPATR(HI)
+     A            YL1           66A     4  8
+     A            YL2           66A     5  8
+     A            YL3           66A     6  8
+     A            YL4           66A     7  8
+     A            YL5           66A     8  8
+     A            YL6           66A     9  8
+     A            YL7           66A    10  8
+     A            YL8           66A    11  8
+     A            YL9           66A    12  8
+     A            YL10          66A    13  8
+     A            YL11          66A    14  8
+     A            YL12          66A    15  8
+     A            YL13          66A    16  8
+     A            YL14          66A    17  8
+     A            YL15          66A    18  8
+     A            YL16          66A    19  8
+     A            YFKEY         78A    23  2COLOR(BLU)
+     A* ---- SENDU: send a date to another user ----
+     A          R SENDU
+     A            NHDR          78A     1  2DSPATR(HI)
+     A            NINFO         74A     3  3
+     A                                  6  5'Send to user . . .'
+     A            NUSER         10A  B  6 25CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                      DSPATR(PC)
+     A                                  8  5'Note . . . . . . .'
+     A            NNOTE         50A  B  9  5CHECK(LC)
+     A                                      DSPATR(UL)
+     A            NMSG          74A    20  3DSPATR(HI)
+     A            NFKEY         78A    23  2COLOR(BLU)
+     A* ---- PRTMNU: print options menu ----
+     A          R PRTMNU
+     A            PHDR          78A     1  2DSPATR(HI)
+     A                                  3  3'Print a calendar report.'
+     A                                  5  5'From date . . . . .'
+     A            PFROM         12A  B  5 26CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                      DSPATR(PC)
+     A                                  7  5'To date . . . . . .'
+     A            PTO           12A  B  7 26CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                  9  5'Month grid (Y/N). .'
+     A            PGRID          1A  B  9 26CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                 11  5'Office events (Y/N)'
+     A            POFF           1A  B 11 26CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                 13  5'Personal (Y/N). . .'
+     A            PPER           1A  B 13 26CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                 15  5'Cat banner (Y/N). .'
+     A            PCAT           1A  B 15 26CHECK(LC)
+     A                                      DSPATR(UL)
+     A            PMSG          74A    20  3DSPATR(HI)
+     A            PFKEY         78A    23  2COLOR(BLU)

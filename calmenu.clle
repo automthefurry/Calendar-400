@@ -1,0 +1,26 @@
+/* ============================================================== */
+/* CALMENU - program menu shell for GO CALENDAR                   */
+/*                                                                */
+/* GO calls this with three parms and keeps redisplaying the      */
+/* "menu" until the return code says the user exited. We run the  */
+/* calendar once, then report x'FFFF' (= user pressed F3) so GO   */
+/* returns cleanly to wherever the user came from.                */
+/* ============================================================== */
+PGM        PARM(&MNU &MNULIB &RTNCDE)
+
+  DCL        VAR(&MNU)    TYPE(*CHAR) LEN(10)
+  DCL        VAR(&MNULIB) TYPE(*CHAR) LEN(10)
+  DCL        VAR(&RTNCDE) TYPE(*CHAR) LEN(2)
+
+  /* The display file is opened as *LIBL/CALDSP, so make sure     */
+  /* JOHNLIB is on the library list for users who don't have it.  */
+  ADDLIBLE   LIB(JOHNLIB)
+  MONMSG     MSGID(CPF2103)  /* already on the list - fine        */
+
+  CALL       PGM(JOHNLIB/CALFULL)
+  MONMSG     MSGID(CPF0000)  /* never leave GO hanging on error   */
+
+  /* x'FFFF' = -1 = "user pressed F3", the documented exit signal */
+  CHGVAR     VAR(&RTNCDE) VALUE(X'FFFF')
+
+ENDPGM
